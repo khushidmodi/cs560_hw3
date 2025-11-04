@@ -170,7 +170,7 @@ class HospitalExplorer(Node):
       # --- NEW: TUNNEL state logic ---
       elif self.robot_state == "TUNNEL":
           # Back up until the front is clear
-          if self.narrow_front_dist > self.TUNNEL_SAFE:
+          if self.left_dist > self.TUNNEL_THRESHOLD or self.right_dist > self.TUNNEL_THRESHOLD :
               # Front is clear, now transition to a turn
               self.get_logger().info("Tunnel clear, now turning away.")
               self.robot_state = "BACKING_UP"
